@@ -1,0 +1,20 @@
+services:
+  - type: static_site
+    name: autotrade-dcx-frontend
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://autotrade-dcx-backend.onrender.com/api/*
+
+  - type: web
+    name: autotrade-dcx-backend
+    env: node
+    plan: free
+    buildCommand: cd server && npm install
+    startCommand: cd server && node index.js
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
