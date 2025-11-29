@@ -1,0 +1,5 @@
+{
+  "name": "AutoTrade DCX",
+  "description": "Real-time crypto support/resistance monitor with an automated trading bot simulation using CoinDCX market data and Gemini-powered analysis.",
+  "requestFramePermissions": []
+}
